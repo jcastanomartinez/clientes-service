@@ -1,0 +1,9 @@
+/home/jcastano/Desarrollos/clientes-service/src/main/java/com/example/clientes/ClientesServiceApplication.java
+/home/jcastano/Desarrollos/clientes-service/src/main/java/com/example/clientes/config/SecurityConfig.java
+/home/jcastano/Desarrollos/clientes-service/src/main/java/com/example/clientes/controller/ApiExceptionHandler.java
+/home/jcastano/Desarrollos/clientes-service/src/main/java/com/example/clientes/controller/ClienteController.java
+/home/jcastano/Desarrollos/clientes-service/src/main/java/com/example/clientes/dto/ClienteRequest.java
+/home/jcastano/Desarrollos/clientes-service/src/main/java/com/example/clientes/dto/ClienteResponse.java
+/home/jcastano/Desarrollos/clientes-service/src/main/java/com/example/clientes/model/Cliente.java
+/home/jcastano/Desarrollos/clientes-service/src/main/java/com/example/clientes/repository/ClienteRepository.java
+/home/jcastano/Desarrollos/clientes-service/src/main/java/com/example/clientes/service/ClienteService.java

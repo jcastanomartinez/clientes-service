@@ -1,0 +1,36 @@
+services:
+  clientes-db:
+    image: postgres:17-alpine
+    container_name: clientes-db
+    environment:
+      POSTGRES_DB: clientes_db
+      POSTGRES_USER: clientes_user
+      POSTGRES_PASSWORD: clientes_pass
+    ports:
+      - "5434:5432"
+    volumes:
+      - clientes-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U clientes_user -d clientes_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  clientes-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: clientes-service
+    environment:
+      SERVER_PORT: 8083
+      SPRING_DATASOURCE_URL: jdbc:postgresql://clientes-db:5432/clientes_db
+      SPRING_DATASOURCE_USERNAME: clientes_user
+      SPRING_DATASOURCE_PASSWORD: clientes_pass
+    ports:
+      - "8083:8083"
+    depends_on:
+      clientes-db:
+        condition: service_healthy
+
+volumes:
+  clientes-data:
