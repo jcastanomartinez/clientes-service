@@ -1,75 +1,53 @@
 package com.example.clientes.model;
 
 import jakarta.persistence.*;
-import java.time.LocalDateTime;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
-@Entity
-@Table(
-    name = "clientes",
-    uniqueConstraints = @UniqueConstraint(name = "uk_clientes_email", columnNames = "email")
-)
+import java.time.LocalDateTime;
+import java.util.Date;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@Entity @Table(name = "clientes")
 public class Cliente {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, length = 100)
-    private String nombre;
 
-    @Column(nullable = false, length = 150)
-    private String apellidos;
-
-    @Column(nullable = false, length = 180)
-    private String email;
-
-    @Column(length = 30)
-    private String telefono;
-
-    @Column(length = 250)
+    @Column(name="direccion")
     private String direccion;
 
-    @Column(nullable = false, updatable = false)
-    private LocalDateTime creadoEn;
+    @Column(name="apellidos")
+    private String apellidos;
+
+    @Column(name="email")
+    private String email;
+
+    @Column(name="nombre")
+    private String nombre;
+
+    @Column(name="telefono")
+    private String telefono;
+
+    @Column(name="tax_id")
+    private String taxId;
 
     @Column(nullable = false)
-    private LocalDateTime actualizadoEn;
+    private boolean activo = true;
 
-    protected Cliente() {
-    }
+    @Column(name = "creado_en", nullable = false, updatable = false)
+    private LocalDateTime creadoEn = LocalDateTime.now();
 
-    public Cliente(String nombre, String apellidos, String email, String telefono, String direccion) {
-        this.nombre = nombre;
-        this.apellidos = apellidos;
-        this.email = email;
-        this.telefono = telefono;
-        this.direccion = direccion;
-    }
+    @Column(name = "actualizado_en", nullable = false, updatable = false)
+    private LocalDateTime actualizadoEn = LocalDateTime.now();
 
-    @PrePersist
-    void onCreate() {
-        LocalDateTime now = LocalDateTime.now();
-        creadoEn = now;
-        actualizadoEn = now;
-    }
-
-    @PreUpdate
-    void onUpdate() {
-        actualizadoEn = LocalDateTime.now();
-    }
 
     public Long getId() { return id; }
-    public String getNombre() { return nombre; }
-    public String getApellidos() { return apellidos; }
-    public String getEmail() { return email; }
-    public String getTelefono() { return telefono; }
-    public String getDireccion() { return direccion; }
-    public LocalDateTime getCreadoEn() { return creadoEn; }
-    public LocalDateTime getActualizadoEn() { return actualizadoEn; }
-
-    public void setNombre(String nombre) { this.nombre = nombre; }
-    public void setApellidos(String apellidos) { this.apellidos = apellidos; }
-    public void setEmail(String email) { this.email = email; }
-    public void setTelefono(String telefono) { this.telefono = telefono; }
-    public void setDireccion(String direccion) { this.direccion = direccion; }
+    public boolean isActivo() { return activo; }
+    public void setActivo(boolean activo) { this.activo = activo; }
 }

@@ -4,6 +4,9 @@
 /home/jcastano/Desarrollos/clientes-service/src/main/java/com/example/clientes/controller/ClienteController.java
 /home/jcastano/Desarrollos/clientes-service/src/main/java/com/example/clientes/dto/ClienteRequest.java
 /home/jcastano/Desarrollos/clientes-service/src/main/java/com/example/clientes/dto/ClienteResponse.java
+/home/jcastano/Desarrollos/clientes-service/src/main/java/com/example/clientes/dto/ClienteVersionResponse.java
 /home/jcastano/Desarrollos/clientes-service/src/main/java/com/example/clientes/model/Cliente.java
+/home/jcastano/Desarrollos/clientes-service/src/main/java/com/example/clientes/model/ClienteVersion.java
 /home/jcastano/Desarrollos/clientes-service/src/main/java/com/example/clientes/repository/ClienteRepository.java
+/home/jcastano/Desarrollos/clientes-service/src/main/java/com/example/clientes/repository/ClienteVersionRepository.java
 /home/jcastano/Desarrollos/clientes-service/src/main/java/com/example/clientes/service/ClienteService.java
