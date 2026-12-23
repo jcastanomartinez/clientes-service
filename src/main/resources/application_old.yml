@@ -10,7 +10,7 @@ spring:
   application:
     name: clientes-service
   datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5434/clientes_db}
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5435/clientes_db}
     username: ${SPRING_DATASOURCE_USERNAME:clientes_user}
     password: ${SPRING_DATASOURCE_PASSWORD:clientes_pass}
     driver-class-name: org.postgresql.Driver

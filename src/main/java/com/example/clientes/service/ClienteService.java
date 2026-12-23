@@ -42,7 +42,8 @@ public class ClienteService {
             request.apellidos().trim(),
             request.email().trim().toLowerCase(),
             limpiar(request.telefono()),
-            limpiar(request.direccion())
+            limpiar(request.direccion()),
+            request.taxId().trim()
         );
         return ClienteResponse.from(repository.save(cliente));
     }
@@ -73,6 +74,7 @@ public class ClienteService {
         return repository.findById(id)
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente no encontrado: " + id));
     }
+
 
     private String limpiar(String valor) {
         return valor == null || valor.isBlank() ? null : valor.trim();

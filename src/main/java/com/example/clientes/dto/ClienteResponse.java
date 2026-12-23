@@ -10,6 +10,9 @@ public record ClienteResponse(
     String email,
     String telefono,
     String direccion,
+
+    String taxId,
+
     LocalDateTime creadoEn,
     LocalDateTime actualizadoEn
 ) {
@@ -21,6 +24,7 @@ public record ClienteResponse(
             cliente.getEmail(),
             cliente.getTelefono(),
             cliente.getDireccion(),
+            cliente.getTaxId(),
             cliente.getCreadoEn(),
             cliente.getActualizadoEn()
         );

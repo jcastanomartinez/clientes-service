@@ -29,6 +29,10 @@ public class Cliente {
     @Column(length = 250)
     private String direccion;
 
+
+    @Column(name = "tax_id")
+    private String taxId;
+
     @Column(nullable = false, updatable = false)
     private LocalDateTime creadoEn;
 
@@ -38,11 +42,12 @@ public class Cliente {
     protected Cliente() {
     }
 
-    public Cliente(String nombre, String apellidos, String email, String telefono, String direccion) {
+    public Cliente(String nombre, String apellidos, String email, String telefono, String direccion,String taxId) {
         this.nombre = nombre;
         this.apellidos = apellidos;
         this.email = email;
         this.telefono = telefono;
+        this.taxId= taxId;
         this.direccion = direccion;
     }
 
@@ -64,6 +69,8 @@ public class Cliente {
     public String getEmail() { return email; }
     public String getTelefono() { return telefono; }
     public String getDireccion() { return direccion; }
+
+    public String getTaxId(){return taxId;}
     public LocalDateTime getCreadoEn() { return creadoEn; }
     public LocalDateTime getActualizadoEn() { return actualizadoEn; }
 
@@ -72,4 +79,6 @@ public class Cliente {
     public void setEmail(String email) { this.email = email; }
     public void setTelefono(String telefono) { this.telefono = telefono; }
     public void setDireccion(String direccion) { this.direccion = direccion; }
+
+    public void setTaxId(String taxId){this.taxId=taxId;}
 }

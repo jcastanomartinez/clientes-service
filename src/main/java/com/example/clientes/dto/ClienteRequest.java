@@ -22,6 +22,8 @@ public record ClienteRequest(
     String telefono,
 
     @Size(max = 250, message = "La dirección no puede superar 250 caracteres")
-    String direccion
+    String direccion,
+
+    String taxId
 ) {
 }
